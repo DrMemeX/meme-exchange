@@ -4,6 +4,12 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+/**
+ * Запрос на изменение пароля текущего аккаунта.
+ *
+ * @param currentPassword текущий пароль для подтверждения смены
+ * @param newPassword новый пароль
+ */
 public record ChangePasswordRequest(
 
         @NotBlank(message = "Текущий пароль обязателен")

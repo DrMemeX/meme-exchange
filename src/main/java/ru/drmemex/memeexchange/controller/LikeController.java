@@ -9,9 +9,18 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 
 import java.util.UUID;
 
+/**
+ * API управления лайками мемов.
+ */
 @RequestMapping("/api/v1/memes")
 public interface LikeController {
 
+    /**
+     * Ставит лайк текущего пользователя чужому незаблокированному мему.
+     * Повторный запрос не создаёт дополнительный лайк.
+     *
+     * @param memeId идентификатор мема
+     */
     @PutMapping("/{memeId}/like")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void likeMeme(
@@ -19,6 +28,12 @@ public interface LikeController {
             UUID memeId
     );
 
+    /**
+     * Снимает лайк текущего пользователя с незаблокированного мема.
+     * Если лайка нет, счётчик не изменяется.
+     *
+     * @param memeId идентификатор мема
+     */
     @DeleteMapping("/{memeId}/like")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void unlikeMeme(

@@ -26,9 +26,18 @@ import ru.drmemex.memeexchange.enums.MemeSort;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * API публикации, просмотра и модерации мемов, а также просмотра коллекций.
+ */
 @RequestMapping("/api/v1/memes")
 public interface MemeController {
 
+    /**
+     * Публикует мем, назначая текущего пользователя его первым владельцем.
+     *
+     * @param request название и изображение мема
+     * @return сведения об опубликованном меме
+     */
     @PostMapping(
             value = "/publish",
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
@@ -40,6 +49,15 @@ public interface MemeController {
             PublishMemeRequest request
     );
 
+    /**
+     * Возвращает страницу общей ленты с поиском, фильтрацией и сортировкой.
+     *
+     * @param title название или его часть без учёта регистра; {@code null} — без поиска
+     * @param forSaleOnly признак отбора только продающихся мемов
+     * @param sort порядок сортировки
+     * @param page номер страницы, начиная с нуля
+     * @return страница доступных мемов
+     */
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     ListResponse<MemeResponse> getFeed(
@@ -57,6 +75,13 @@ public interface MemeController {
             int page
     );
 
+    /**
+     * Возвращает карточку доступного мема.
+     * Засчитывает первый просмотр пользователем, если он не владеет мемом.
+     *
+     * @param memeId идентификатор мема
+     * @return сведения о меме
+     */
     @GetMapping("/{memeId}")
     @ResponseStatus(HttpStatus.OK)
     MemeResponse getMeme(
@@ -64,6 +89,12 @@ public interface MemeController {
             UUID memeId
     );
 
+    /**
+     * Возвращает изображение мема с учётом прав доступа.
+     *
+     * @param memeId идентификатор мема
+     * @return HTTP-ответ с файлом изображения
+     */
     @GetMapping(
             value = "/{memeId}/image",
             produces = {
@@ -76,6 +107,13 @@ public interface MemeController {
             UUID memeId
     );
 
+    /**
+     * Возвращает коллекцию текущего пользователя.
+     *
+     * @param title название или его часть без учёта регистра; {@code null} — без поиска
+     * @param forSaleOnly признак отбора только продающихся мемов
+     * @return список мемов собственной коллекции
+     */
     @GetMapping("/me/collection")
     @ResponseStatus(HttpStatus.OK)
     List<CollectionMemeResponse> getOwnCollection(
@@ -86,6 +124,14 @@ public interface MemeController {
             boolean forSaleOnly
     );
 
+    /**
+     * Возвращает незаблокированные мемы из коллекции активного пользователя.
+     *
+     * @param userId идентификатор владельца коллекции
+     * @param title название или его часть без учёта регистра; {@code null} — без поиска
+     * @param forSaleOnly признак отбора только продающихся мемов
+     * @return список доступных мемов коллекции
+     */
     @GetMapping("/users/{userId}/collection")
     @ResponseStatus(HttpStatus.OK)
     List<CollectionMemeResponse> getUserCollection(
@@ -99,6 +145,13 @@ public interface MemeController {
             boolean forSaleOnly
     );
 
+    /**
+     * Возвращает сведения о меме для модерации, включая заблокированный мем.
+     * Административный просмотр не увеличивает счётчик просмотров.
+     *
+     * @param memeId идентификатор мема
+     * @return сведения о меме для модерации
+     */
     @GetMapping("/admin/{memeId}")
     @ResponseStatus(HttpStatus.OK)
     ModerationMemeResponse getMemeForModeration(
@@ -106,6 +159,12 @@ public interface MemeController {
             UUID memeId
     );
 
+    /**
+     * Блокирует мем и закрывает его активное предложение о продаже.
+     *
+     * @param memeId идентификатор блокируемого мема
+     * @param request причина блокировки
+     */
     @PostMapping("/admin/{memeId}/block")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void blockMeme(
@@ -117,6 +176,11 @@ public interface MemeController {
             BlockMemeRequest request
     );
 
+    /**
+     * Снимает блокировку мема.
+     *
+     * @param memeId идентификатор разблокируемого мема
+     */
     @PostMapping("/admin/{memeId}/unblock")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void unblockMeme(

@@ -5,6 +5,13 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+/**
+ * Запрос суперадминистратора на создание отдельного аккаунта администратора.
+ *
+ * @param login логин создаваемого аккаунта
+ * @param email адрес электронной почты администратора
+ * @param password начальный пароль для входа
+ */
 public record CreateAdminRequest(
 
         @NotBlank(message = "Логин обязателен")

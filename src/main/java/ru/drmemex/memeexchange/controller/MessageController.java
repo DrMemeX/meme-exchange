@@ -16,9 +16,20 @@ import ru.drmemex.memeexchange.dto.response.message.MessageResponse;
 
 import java.util.UUID;
 
+/**
+ * API отправки и просмотра сообщений в личных диалогах.
+ */
 @RequestMapping("/api/v1/conversations/{conversationId}/messages")
 public interface MessageController {
 
+    /**
+     * Отправляет сообщение в диалог текущего пользователя.
+     * Отправка доступна, если оба участника активны.
+     *
+     * @param conversationId идентификатор диалога
+     * @param request текст отправляемого сообщения
+     * @return сведения об отправленном сообщении
+     */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     MessageResponse sendMessage(
@@ -30,6 +41,15 @@ public interface MessageController {
             SendMessageRequest request
     );
 
+    /**
+     * Возвращает страницу сообщений диалога текущего пользователя.
+     * Сообщения упорядочены от ранних к поздним.
+     *
+     * @param conversationId идентификатор диалога
+     * @param text текст или его часть без учёта регистра; {@code null} — без поиска
+     * @param page номер страницы, начиная с нуля
+     * @return страница сообщений диалога
+     */
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     ListResponse<MessageResponse> getMessages(
@@ -43,6 +63,4 @@ public interface MessageController {
             @Min(value = 0, message = "Номер страницы не может быть отрицательным")
             int page
     );
-
-
 }

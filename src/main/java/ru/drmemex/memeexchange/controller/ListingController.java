@@ -13,9 +13,19 @@ import ru.drmemex.memeexchange.dto.response.listing.ListingResponse;
 
 import java.util.UUID;
 
+/**
+ * API управления предложениями о продаже мемов.
+ */
 @RequestMapping("/api/v1/listings")
 public interface ListingController {
 
+    /**
+     * Выставляет собственный мем на продажу.
+     * Цена предложения соответствует текущей оценке мема.
+     *
+     * @param request данные для создания предложения
+     * @return сведения о предложении продажи
+     */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     ListingResponse createListing(
@@ -24,6 +34,12 @@ public interface ListingController {
             CreateListingRequest request
     );
 
+    /**
+     * Возвращает действующее предложение о продаже указанного мема.
+     *
+     * @param memeId идентификатор мема
+     * @return сведения об активном предложении
+     */
     @GetMapping("/memes/{memeId}/active")
     @ResponseStatus(HttpStatus.OK)
     ListingResponse getActiveListing(
@@ -31,6 +47,11 @@ public interface ListingController {
             UUID memeId
     );
 
+    /**
+     * Снимает собственный мем с продажи, закрывая активное предложение.
+     *
+     * @param listingId идентификатор закрываемого предложения
+     */
     @PostMapping("/{listingId}/close")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void closeListing(

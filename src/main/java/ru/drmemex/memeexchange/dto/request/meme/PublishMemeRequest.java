@@ -5,6 +5,12 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import org.springframework.web.multipart.MultipartFile;
 
+/**
+ * Запрос на публикацию мема.
+ *
+ * @param title название мема
+ * @param image файл изображения мема
+ */
 public record PublishMemeRequest(
 
         @NotBlank(message = "Название обязательно")

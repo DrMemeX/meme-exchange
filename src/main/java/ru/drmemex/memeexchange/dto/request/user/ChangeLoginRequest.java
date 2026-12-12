@@ -4,6 +4,11 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+/**
+ * Запрос на изменение логина текущего аккаунта.
+ *
+ * @param login новый логин
+ */
 public record ChangeLoginRequest(
 
         @NotBlank(message = "Логин обязателен")

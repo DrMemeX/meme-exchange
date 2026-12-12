@@ -8,6 +8,12 @@ import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import java.util.UUID;
 
+/**
+ * Запрос на пополнение собственного кошелька.
+ *
+ * @param requestId идентификатор операции; при повторной отправке используется прежнее значение
+ * @param amount количество начисляемых мемкоинов
+ */
 public record TopUpWalletRequest(
 
         @NotNull(message = "Идентификатор запроса обязателен")

@@ -5,6 +5,13 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+/**
+ * Запрос на регистрацию пользователя.
+ *
+ * @param login логин создаваемого аккаунта
+ * @param email адрес электронной почты пользователя
+ * @param password пароль для входа в аккаунт
+ */
 public record RegisterUserRequest(
 
         @NotBlank(message = "Логин обязателен")
